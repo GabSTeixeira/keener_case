@@ -1,0 +1,113 @@
+.updateProductStockContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: var(--spacing-md);
+    background-color: #f5f6fa;
+}
+
+.updateProductStockBox {
+    background-color: #fff;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 400px;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.updateProductStockTitle {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text);
+}
+
+.updateProductStockSubtitle {
+    text-align: center;
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: var(--spacing-lg);
+}
+
+.productInfo {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.updateProductStockForm input {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    margin-bottom: var(--spacing-md);
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    background-color: #fafafa;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    font-size: 1rem;
+    border-radius: var(--radius);
+    transition: background 0.3s ease;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+    border: none;
+}
+
+.btnPrimary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btnPrimary:hover {
+    background-color: #0056b3;
+}
+
+.btnSecondary {
+    background-color: var(--color-secondary);
+    color: white;
+}
+
+.btnSecondary:hover {
+    background-color: #5a6268;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .updateProductStockBox {
+        padding: var(--spacing-md);
+    }
+
+    .updateProductStockTitle {
+        font-size: 1.6rem;
+    }
+
+    .updateProductStockSubtitle {
+        font-size: 0.95rem;
+    }
+
+    .updateProductStockForm input,
+    .btn {
+        font-size: 0.95rem;
+        padding: 0.75rem;
+    }
+}

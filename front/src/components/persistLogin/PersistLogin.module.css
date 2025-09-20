@@ -1,0 +1,13 @@
+.persistLoginContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: var(--spacing-md);
+    background-color: #f5f6fa;
+}
+
+h1 {
+    font-size: 1.5rem;
+    color: var(--color-text);
+}

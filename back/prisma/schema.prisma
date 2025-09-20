@@ -1,0 +1,57 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "mysql"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+    id         Bytes     @id @db.Binary(16)
+    name       String    @db.VarChar(45)
+    email      String    @unique @db.VarChar(256)
+    password   String    @db.VarChar(255)
+    created_at DateTime  @default(now()) @db.Timestamp(0)
+    Product    Product[]
+
+    @@map("Users")
+}
+
+model Product {
+    id          Bytes         @id @db.Binary(16)
+    active      Boolean       @default(true)
+    name        String        @db.VarChar(45)
+    price       Decimal       @db.Decimal(10, 2)
+    stock       Int           @default(0) @db.UnsignedInt()
+    owner_id    Bytes         @db.Binary(16)
+    Product_log Product_log[]
+    created_at  DateTime      @default(now()) @db.Timestamp(0)
+
+    owner User @relation(fields: [owner_id], references: [id])
+
+    @@index([owner_id])
+    @@map("Products")
+}
+
+model Product_log {
+    id         Bytes    @id @db.Binary(16)
+    product_id Bytes    @db.Binary(16)
+    old_stock  Int      @db.UnsignedInt()
+    new_stock  Int      @db.UnsignedInt()
+    type       log_type
+    quantity   Int?     @db.UnsignedInt()
+    created_at DateTime @default(now()) @db.Timestamp(0)
+
+    product Product @relation(fields: [product_id], references: [id])
+
+    @@index([product_id])
+    @@map("Product_logs")
+}
+
+enum log_type {
+    IN
+    OUT
+    CREATE
+    DELETE
+}

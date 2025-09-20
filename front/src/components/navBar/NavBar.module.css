@@ -1,0 +1,118 @@
+.navBarContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md);
+    background-color: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    height: 70px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.leftContainer {
+    flex: 1;
+}
+
+.titleLink {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.centerContainer {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.searchInput {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    background-color: #f5f6fa;
+    color: var(--color-text);
+}
+
+.rightContainer {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.linksContainer {
+    display: flex;
+    gap: 0.5rem
+}
+
+.linksContainer a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 16px;
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--color-text);
+    transition: background-color 0.3s ease;
+    border-radius: var(--radius);
+}
+
+.linksContainer a:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn {
+    padding: 0.75rem 1rem;
+    border: none;
+    font-weight: 600;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btnSecondary {
+    background-color: var(--color-secondary);
+    color: white;
+}
+
+.btnSecondary:hover {
+    background-color: #5a6268;
+}
+
+
+@media (max-width: 584px) {
+    .centerContainer {
+        display: none;
+    }
+}
+
+@media (max-width: 385px) {
+    * {
+        font-size: 0.7rem;
+    }
+
+    .titleLink {
+        font-size: 1.7rem;
+    }
+
+    .searchInput {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.4rem;
+    }
+}
